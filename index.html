@@ -129,4 +129,17 @@
   new MutationObserver(sync).observe(s, { childList: true, characterData: true, subtree: true }); sync();
 })();
 </script>
+<dialog id="zoom" aria-label="Enlarged diagram"><img alt=""><button type="button" aria-label="Close">×</button></dialog>
+<script>
+(() => {
+  const z = document.getElementById("zoom"), zi = z.querySelector("img");
+  const hit = e => e.target.closest(".t-img.fit");
+  const open = (e, w) => { const i = w.querySelector("img"); e.preventDefault(); e.stopPropagation(); zi.src = i.src; zi.alt = i.alt; z.showModal(); };
+  document.addEventListener("click", e => { const w = hit(e); if (w) open(e, w); }, true);
+  document.addEventListener("keydown", e => { const w = hit(e); if (w && (e.key === "Enter" || e.key === " ")) open(e, w); });
+  const tag = () => document.querySelectorAll(".t-img.fit:not([role])").forEach(w => { w.tabIndex = 0; w.setAttribute("role", "button"); w.setAttribute("aria-label", "Enlarge diagram"); });
+  tag(); addEventListener("load", tag);
+  z.addEventListener("click", () => z.close());
+})();
+</script>
 </body></html>

@@ -262,3 +262,12 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px
   .demo-tile #split canvas { min-height: 260px; }
   .tn { width: 44px; height: 44px; }
 }
+.t-img.fit { cursor: zoom-in; position: relative; }
+.t-img.fit::after { content: ""; position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgb(14 16 21 / .7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center / 16px no-repeat; opacity: 0; transition: opacity .2s; }
+.t-img.fit:hover::after, .t-img.fit:focus-visible::after { opacity: 1; }
+@media (hover: none) { .t-img.fit::after { opacity: .8; } }
+.t-img.fit img { padding: 6px; }
+#zoom { border: 0; padding: 0; background: #fff; border-radius: 16px; width: min(1200px, 94vw); max-height: 92vh; cursor: zoom-out; }
+#zoom::backdrop { background: rgb(14 16 21 / .8); }
+#zoom img { display: block; width: 100%; max-height: 92vh; object-fit: contain; padding: 16px; box-sizing: border-box; }
+#zoom button { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgb(14 16 21 / .75); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
